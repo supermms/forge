@@ -1,0 +1,14 @@
+lote        advers.                  V   D   E    n   taxa   IC95%
+lurrus_orig Lurrus_Infect_C100      31  49   0   80   38.8%  [28.8-49.7]
+lurrus_orig TOTAL                   31  49   0   80   38.8%  [28.8-49.7]
+lurrus_venenoLurrus_Infect_C100      32  48   0   80   40.0%  [30.0-51.0]
+lurrus_venenoTOTAL                   32  48   0   80   40.0%  [30.0-51.0]
+
+Pares (mesma seed): resultado igual 73/80; só lurrus_orig venceu 3; só lurrus_veneno venceu 4
+Teste do sinal nos pares discordantes: p = 1.000
+
+lurrus_orig: masmorras entradas {'Tomb': 20, 'Mad Mage': 18, 'Lost Mine': 15}; completadas 10
+  salas: Trapped Entry 20, Yawning Portal 18, Cave Entrance 15, Dungeon Level 14, Goblin Bazaar 10, Secret Entrance 10, Oubliette 8, Dark Pool 8, Temple of Dumathoin 7, Goblin Lair 6, Lost Level 6, Cradle of the Death God 5, Lost Well 5, Mine Tunnels 5, Veils of Fear 4, Sandfall Cell 2, Throne of the Dead Three 2, Muiral's Graveyard 2, Arena 2, Storeroom 2, Runestone Caverns 2, Forge 1, Stash 1, Catacombs 1, Archive 1, Deep Mines 1
+
+lurrus_veneno: masmorras entradas {'Tomb': 17, 'Mad Mage': 20, 'Lost Mine': 14}; completadas 11
+  salas: Yawning Portal 20, Trapped Entry 17, Dungeon Level 15, Cave Entrance 14, Goblin Bazaar 12, Secret Entrance 12, Cradle of the Death God 7, Veils of Fear 7, Lost Well 7, Oubliette 6, Temple of Dumathoin 6, Lost Level 6, Sandfall Cell 5, Dark Pool 5, Mine Tunnels 4, Goblin Lair 4, Catacombs 3, Stash 2, Throne of the Dead Three 2, Arena 2, Storeroom 2, Forge 1, Muiral's Graveyard 1, Runestone Caverns 1
