@@ -1208,6 +1208,15 @@ public class ComputerUtil {
             remaining = CardLists.filter(remaining, CardPredicates.greaterCMC(1));
         }
 
+        // Keep our own commander whenever anything else will do: it is usually the deck's engine, the creature
+        // evaluator doesn't know that (Sefris 2/3 went before the Plaguecrafter that had just made everyone
+        // sacrifice), and each recast costs two more
+        final CardCollection notCommander = CardLists.filter(remaining,
+                card -> !(card.isCommander() && ai.equals(card.getOwner())));
+        if (!notCommander.isEmpty()) {
+            remaining = notCommander;
+        }
+
         Card c = null;
         if (CardLists.getNotType(remaining, "Creature").isEmpty()) {
             c = ComputerUtilCard.getWorstCreatureAI(remaining);
