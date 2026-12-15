@@ -1,0 +1,3 @@
+bin/
+resultados/**/*.log
+resultados/**/*.tmp
