@@ -1,0 +1,18 @@
+== Zumbis_Ivan
+Cloud_Juyce             32/50 64.0% [50-76]  32/50 64.0% [50-76]      1 / 1                    1.000
+Lurrus_Infect_C100      39/50 78.0% [65-87]  38/50 76.0% [63-86]      2 / 1                    1.000
+Wilson_1                30/50 60.0% [46-72]  31/50 62.0% [48-74]      0 / 1                    1.000
+TOTAL                  101/150 67.3% [59-74] 101/150 67.3% [59-74]      3 / 3                    1.000
+Empates (timeout): original 0, corrigida 0
+== _todos
+Monges_Binho|Cloud_Juyce  20/50 40.0% [28-54]  19/50 38.0% [26-52]      2 / 1                    1.000
+Monges_Binho|Lurrus_Infect_C100  17/50 34.0% [22-48]  20/50 40.0% [28-54]      1 / 4                    0.375
+Monges_Binho|Wilson_1    8/50 16.0% [ 8-29]   8/50 16.0% [ 8-29]      0 / 0                    1.000
+Quintorius_Camp_512|Cloud_Juyce  35/50 70.0% [56-81]  36/50 72.0% [58-83]      0 / 1                    1.000
+Quintorius_Camp_512|Lurrus_Infect_C100  41/50 82.0% [69-90]  42/50 84.0% [71-92]      0 / 1                    1.000
+Quintorius_Camp_512|Wilson_1  37/50 74.0% [60-84]  37/50 74.0% [60-84]      1 / 1                    1.000
+Zumbis_Ivan|Cloud_Juyce  32/50 64.0% [50-76]  32/50 64.0% [50-76]      1 / 1                    1.000
+Zumbis_Ivan|Lurrus_Infect_C100  39/50 78.0% [65-87]  38/50 76.0% [63-86]      2 / 1                    1.000
+Zumbis_Ivan|Wilson_1    30/50 60.0% [46-72]  31/50 62.0% [48-74]      0 / 1                    1.000
+TOTAL                  259/450 57.6% [53-62] 263/450 58.4% [54-63]      7 / 11                   0.481
+Empates (timeout): original 0, corrigida 0
