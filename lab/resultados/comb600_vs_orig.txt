@@ -1,0 +1,7 @@
+adversário                      original         corrigida   pares discordantes (só A / só B)   p
+Cloud_Juyce             53/200 26.5% [21-33]  64/200 32.0% [26-39]     10 / 21                   0.071
+Lurrus_Infect_C100      75/200 37.5% [31-44]  81/200 40.5% [34-47]      9 / 15                   0.307
+Wilson_1                69/200 34.5% [28-41]  75/200 37.5% [31-44]     12 / 18                   0.362
+TOTAL                  197/600 32.8% [29-37] 220/600 36.7% [33-41]     31 / 54                   0.017
+
+Empates (timeout): original 0, corrigida 0
