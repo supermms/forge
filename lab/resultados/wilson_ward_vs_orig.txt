@@ -1,0 +1,14 @@
+lote        advers.                  V   D   E    n   taxa   IC95%
+wilson_orig Wilson_1                30  50   0   80   37.5%  [27.7-48.5]
+wilson_orig TOTAL                   30  50   0   80   37.5%  [27.7-48.5]
+wilson_ward Wilson_1                29  51   0   80   36.2%  [26.6-47.2]
+wilson_ward TOTAL                   29  51   0   80   36.2%  [26.6-47.2]
+
+Pares (mesma seed): resultado igual 73/80; só wilson_orig venceu 4; só wilson_ward venceu 3
+Teste do sinal nos pares discordantes: p = 1.000
+
+wilson_orig: masmorras entradas {'Tomb': 24, 'Lost Mine': 7, 'Mad Mage': 16}; completadas 3
+  salas: Trapped Entry 24, Yawning Portal 16, Dungeon Level 10, Secret Entrance 10, Cave Entrance 7, Oubliette 6, Goblin Bazaar 6, Veils of Fear 6, Lost Well 5, Forge 4, Throne of the Dead Three 4, Lost Level 4, Trap! 3, Sandfall Cell 3, Stash 3, Catacombs 3, Runestone Caverns 3, Goblin Lair 2, Archive 2, Cradle of the Death God 2, Mine Tunnels 1, Dark Pool 1, Temple of Dumathoin 1, Deep Mines 1, Twisted Caverns 1
+
+wilson_ward: masmorras entradas {'Tomb': 24, 'Mad Mage': 16, 'Lost Mine': 9}; completadas 5
+  salas: Trapped Entry 24, Yawning Portal 16, Dungeon Level 11, Cave Entrance 9, Veils of Fear 6, Oubliette 5, Goblin Bazaar 5, Sandfall Cell 4, Secret Entrance 4, Lost Level 4, Lost Well 2, Stash 2, Throne of the Dead Three 2, Goblin Lair 2, Dark Pool 2, Temple of Dumathoin 2, Mine Tunnels 2, Twisted Caverns 2, Muiral's Graveyard 2, Cradle of the Death God 2, Forge 1, Trap! 1, Archive 1, Deep Mines 1, Mad Wizard's Lair 1, Runestone Caverns 1, Catacombs 1
