@@ -1,0 +1,18 @@
+lote        advers.                  V   D   E    n   taxa   IC95%
+ab_orig     Cloud_Juyce             12  28   0   40   30.0%  [18.1-45.4]
+ab_orig     Lurrus_Infect_C100      11  29   0   40   27.5%  [16.1-42.8]
+ab_orig     Wilson_1                14  26   0   40   35.0%  [22.1-50.5]
+ab_orig     TOTAL                   37  83   0  120   30.8%  [23.3-39.6]
+ab_ward     Cloud_Juyce             14  26   0   40   35.0%  [22.1-50.5]
+ab_ward     Lurrus_Infect_C100      11  29   0   40   27.5%  [16.1-42.8]
+ab_ward     Wilson_1                15  25   0   40   37.5%  [24.2-53.0]
+ab_ward     TOTAL                   40  80   0  120   33.3%  [25.5-42.2]
+
+Pares (mesma seed): resultado igual 111/120; só ab_orig venceu 3; só ab_ward venceu 6
+Teste do sinal nos pares discordantes: p = 0.508
+
+ab_orig: masmorras entradas {'Tomb': 31, 'Lost Mine': 25, 'Mad Mage': 17}; completadas 16
+  salas: Trapped Entry 31, Secret Entrance 28, Cave Entrance 25, Yawning Portal 17, Veils of Fear 12, Dungeon Level 11, Oubliette 11, Dark Pool 11, Lost Well 11, Forge 10, Goblin Lair 9, Temple of Dumathoin 9, Cradle of the Death God 9, Sandfall Cell 8, Mine Tunnels 8, Arena 7, Archive 7, Goblin Bazaar 7, Lost Level 6, Throne of the Dead Three 5, Stash 4, Storeroom 3, Trap! 3, Catacombs 2, Muiral's Graveyard 1, Deep Mines 1
+
+ab_ward: masmorras entradas {'Tomb': 33, 'Lost Mine': 26, 'Mad Mage': 16}; completadas 20
+  salas: Trapped Entry 33, Secret Entrance 28, Cave Entrance 26, Yawning Portal 16, Dark Pool 14, Veils of Fear 13, Oubliette 12, Mine Tunnels 12, Temple of Dumathoin 12, Forge 11, Cradle of the Death God 10, Lost Well 10, Dungeon Level 9, Goblin Lair 9, Sandfall Cell 8, Arena 7, Archive 7, Goblin Bazaar 6, Throne of the Dead Three 6, Trap! 4, Lost Level 3, Stash 3, Storeroom 3, Catacombs 2, Runestone Caverns 1, Deep Mines 1, Mad Wizard's Lair 1, Twisted Caverns 1
