@@ -1387,14 +1387,29 @@ public class AiBlockController {
             return false;
         }
 
+        // Infect and toxic: each poison counter is worth startingLife / poisonToLose life (4 in a 40-life Commander
+        // game). Judge the trade by the life the poison leaves, and by what the attacker really deals, or the AI lets
+        // 1/1 infect creatures through until it has 6-7 poison counters and proliferate finishes it.
+        final int poisonHit = ComputerUtilCombat.poisonIfUnblocked(attacker, ai);
+        final int poisonToLose = Math.max(1, ai.getGame().getRules().getPoisonCountersToLose());
+        final int lifePerPoison = Math.max(1, ai.getStartingLife() / poisonToLose);
+        int life = ai.getLife();
+        if (poisonHit > 0) {
+            life = Math.min(life, (poisonToLose - ai.getPoisonCounters()) * lifePerPoison);
+        }
+
         int numSteps = Math.max(1, ai.getStartingLife() - 5); // e.g. 15 steps between 5 life and 20 life
         float chanceStep = (maxRandomTradeChance - minRandomTradeChance) / numSteps;
-        int chance = (int)Math.max(minRandomTradeChance, (maxRandomTradeChance - (Math.max(5, ai.getLife() - 5)) * chanceStep));
+        int chance = (int)Math.max(minRandomTradeChance, (maxRandomTradeChance - (Math.max(5, life - 5)) * chanceStep));
         if (chance > maxRandomTradeChance) {
             chance = maxRandomTradeChance;
         }
 
         int evalAtk = ComputerUtilCard.evaluateCreature(attacker, true, false);
+        if (poisonHit > 0) {
+            // the evaluator prices power as if it hit for life: a poison counter hits lifePerPoison times harder
+            evalAtk += poisonHit * 15 * (lifePerPoison - 1);
+        }
         boolean atkEmbalm = (attacker.hasKeyword(Keyword.EMBALM) || attacker.hasKeyword(Keyword.ETERNALIZE)) && !attacker.isToken();
         boolean blkEmbalm = (blocker.hasKeyword(Keyword.EMBALM) || blocker.hasKeyword(Keyword.ETERNALIZE)) && !blocker.isToken();
 
@@ -1413,7 +1428,8 @@ public class AiBlockController {
         }
         int chanceToSavePW = chanceToTradeDownToSaveWalker > 0 && evalAtk + 1 < evalBlk ? chanceToTradeDownToSaveWalker : chanceToTradeToSaveWalker;
         boolean powerParityOrHigher = blocker.getNetCombatDamage() <= attacker.getNetCombatDamage();
-        boolean creatureParityOrAllowedDiff = aiCreatureCount
+        // a go-wide poison deck always has more creatures: waiting for parity means never trading with it
+        boolean creatureParityOrAllowedDiff = poisonHit > 0 || aiCreatureCount
                 + (randomTradeIfBehindOnBoard ? maxCreatDiff : 0) >= oppCreatureCount;
         boolean wantToTradeWithCreatInHand = !checkingOther && randomTradeIfCreatInHand
                 && ai.getZone(ZoneType.Hand).contains(CardPredicates.CREATURES)
