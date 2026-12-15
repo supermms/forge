@@ -199,6 +199,11 @@ public class PermanentCreatureAi extends PermanentAi {
 
         final Card card = sa.getHostCard();
 
+        // Don't tap out for a creature whose removal on entering would be countered by its target's ward
+        if (WardAi.etbRemovalWouldBeWarded(ai, sa) && !ComputerUtil.aiLifeInDanger(ai, false, 0)) {
+            return new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
+        }
+
         /*
          * Checks if the creature will have non-positive toughness after
          * applying static effects. Exceptions: 1. has "etbCounter" keyword (eg.

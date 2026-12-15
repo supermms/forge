@@ -3709,6 +3709,7 @@ public class ComputerUtil {
     // this function should be called by most API to give scripters the option of helping AI
     public static CardCollection filterAITgts(SpellAbility sa, Player ai, CardCollection targetables, boolean alwaysStrict) {
         // TODO support players
+        targetables = WardAi.dropUnpayableWard(sa, ai, targetables);
         final Card source = sa.getHostCard();
         if (source == null || !sa.hasParam("AITgts")) {
             return targetables;
