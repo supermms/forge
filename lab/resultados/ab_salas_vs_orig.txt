@@ -1,0 +1,18 @@
+lote        advers.                  V   D   E    n   taxa   IC95%
+ab_orig     Cloud_Juyce             12  28   0   40   30.0%  [18.1-45.4]
+ab_orig     Lurrus_Infect_C100      11  29   0   40   27.5%  [16.1-42.8]
+ab_orig     Wilson_1                14  26   0   40   35.0%  [22.1-50.5]
+ab_orig     TOTAL                   37  83   0  120   30.8%  [23.3-39.6]
+ab_salas    Cloud_Juyce             13  27   0   40   32.5%  [20.1-48.0]
+ab_salas    Lurrus_Infect_C100      13  27   0   40   32.5%  [20.1-48.0]
+ab_salas    Wilson_1                12  28   0   40   30.0%  [18.1-45.4]
+ab_salas    TOTAL                   38  82   0  120   31.7%  [24.0-40.4]
+
+Pares (mesma seed): resultado igual 109/120; só ab_orig venceu 5; só ab_salas venceu 6
+Teste do sinal nos pares discordantes: p = 1.000
+
+ab_orig: masmorras entradas {'Tomb': 31, 'Lost Mine': 25, 'Mad Mage': 17}; completadas 16
+  salas: Trapped Entry 31, Secret Entrance 28, Cave Entrance 25, Yawning Portal 17, Veils of Fear 12, Dungeon Level 11, Oubliette 11, Dark Pool 11, Lost Well 11, Forge 10, Goblin Lair 9, Temple of Dumathoin 9, Cradle of the Death God 9, Sandfall Cell 8, Mine Tunnels 8, Arena 7, Archive 7, Goblin Bazaar 7, Lost Level 6, Throne of the Dead Three 5, Stash 4, Storeroom 3, Trap! 3, Catacombs 2, Muiral's Graveyard 1, Deep Mines 1
+
+ab_salas: masmorras entradas {'Lost Mine': 75}; completadas 23
+  salas: Cave Entrance 75, Secret Entrance 27, Goblin Lair 26, Dark Pool 26, Temple of Dumathoin 25, Mine Tunnels 23, Lost Well 10, Forge 9, Storeroom 9, Arena 6, Archive 5, Stash 4, Throne of the Dead Three 4, Trap! 3, Catacombs 2
