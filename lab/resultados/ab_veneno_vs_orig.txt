@@ -1,0 +1,18 @@
+lote        advers.                  V   D   E    n   taxa   IC95%
+ab_orig     Cloud_Juyce             12  28   0   40   30.0%  [18.1-45.4]
+ab_orig     Lurrus_Infect_C100      11  29   0   40   27.5%  [16.1-42.8]
+ab_orig     Wilson_1                14  26   0   40   35.0%  [22.1-50.5]
+ab_orig     TOTAL                   37  83   0  120   30.8%  [23.3-39.6]
+ab_veneno   Cloud_Juyce             11  29   0   40   27.5%  [16.1-42.8]
+ab_veneno   Lurrus_Infect_C100      14  26   0   40   35.0%  [22.1-50.5]
+ab_veneno   Wilson_1                14  26   0   40   35.0%  [22.1-50.5]
+ab_veneno   TOTAL                   39  81   0  120   32.5%  [24.8-41.3]
+
+Pares (mesma seed): resultado igual 116/120; só ab_orig venceu 1; só ab_veneno venceu 3
+Teste do sinal nos pares discordantes: p = 0.625
+
+ab_orig: masmorras entradas {'Tomb': 31, 'Lost Mine': 25, 'Mad Mage': 17}; completadas 16
+  salas: Trapped Entry 31, Secret Entrance 28, Cave Entrance 25, Yawning Portal 17, Veils of Fear 12, Dungeon Level 11, Oubliette 11, Dark Pool 11, Lost Well 11, Forge 10, Goblin Lair 9, Temple of Dumathoin 9, Cradle of the Death God 9, Sandfall Cell 8, Mine Tunnels 8, Arena 7, Archive 7, Goblin Bazaar 7, Lost Level 6, Throne of the Dead Three 5, Stash 4, Storeroom 3, Trap! 3, Catacombs 2, Muiral's Graveyard 1, Deep Mines 1
+
+ab_veneno: masmorras entradas {'Tomb': 30, 'Lost Mine': 23, 'Mad Mage': 21}; completadas 19
+  salas: Trapped Entry 30, Secret Entrance 29, Cave Entrance 23, Yawning Portal 21, Dungeon Level 13, Lost Well 12, Cradle of the Death God 11, Dark Pool 11, Oubliette 11, Forge 10, Goblin Bazaar 10, Veils of Fear 10, Mine Tunnels 9, Temple of Dumathoin 9, Arena 8, Lost Level 7, Sandfall Cell 7, Throne of the Dead Three 7, Archive 6, Goblin Lair 6, Trap! 5, Stash 3, Catacombs 3, Runestone Caverns 1, Storeroom 1
