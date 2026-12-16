@@ -729,6 +729,10 @@ public class ComputerUtilCombat {
 
         final int defenderDefense = blocker.getLethalDamage() - flankingMagnitude + defBushidoMagnitude;
 
+        // deathtouch: one damage is lethal damage for trample assignment (CR 702.2c), the rest tramples over
+        if (attacker.hasKeyword(Keyword.DEATHTOUCH) && blocker.isCreature() && defenderDefense > 1) {
+            return 1;
+        }
         return defenderDefense;
     }
 
