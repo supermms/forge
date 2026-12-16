@@ -474,6 +474,9 @@ public class ComputerUtil {
                     return madness; // it comes back as a cheap spell
                 }
             }
+            if (GraveSwapAi.isGraveSwapSource(activate)) {
+                return GraveSwapAi.chooseDiscard(ai, typeList); // Tortured Existence
+            }
             for (int ip = 0; ip < 6; ip++) { // priority 0 is the lowest, priority 5 the highest
                 final int priority = 6 - ip;
                 for (Card c : typeList) {
