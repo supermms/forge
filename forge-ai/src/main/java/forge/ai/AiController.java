@@ -1400,6 +1400,12 @@ public class AiController {
     }
 
     public CardCollection getCardsToDiscard(final int min, final int max, final CardCollection validCards, final SpellAbility sa) {
+        if (min == 1 && GraveSwapAi.isGraveSwap(sa)) { // Tortured Existence: the same card the decision counted on
+            final Card discard = GraveSwapAi.chooseDiscard(player, validCards);
+            if (discard != null) {
+                return new CardCollection(discard);
+            }
+        }
         if (validCards.size() > min) {
             // the High Tide loop keeps its Stroke of Genius, High Tide, untap spells and counterspells
             final CardCollection tideSafe = LoopRunner.withoutTideKeys(player, validCards);

@@ -190,6 +190,9 @@ public class ChangeZoneAi extends SpellAbilityAi {
         if (sa.isHidden()) {
             return hiddenOriginCanPlayAI(aiPlayer, sa);
         }
+        if (GraveSwapAi.isGraveSwap(sa)) {
+            return GraveSwapAi.consider(aiPlayer, sa);
+        }
         return knownOriginCanPlayAI(aiPlayer, sa);
     }
 
@@ -1042,6 +1045,9 @@ public class ChangeZoneAi extends SpellAbilityAi {
     protected boolean checkPhaseRestrictions(Player ai, SpellAbility sa, PhaseHandler ph) {
         String aiLogic = sa.getParamOrDefault("AILogic", "");
 
+        if (GraveSwapAi.isGraveSwap(sa)) { // Tortured Existence
+            return GraveSwapAi.timingOk(ai, ph);
+        }
         if (aiLogic.equals("SurvivalOfTheFittest")) {
             return ph.isPlayerNextTurn(ai) && ph.is(PhaseType.END_OF_TURN);
         } else if (aiLogic.equals("Main1") && ph.is(PhaseType.MAIN1, ai)) {
