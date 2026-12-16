@@ -47,6 +47,19 @@ public class PoisonTradeBlockTest extends SimulationTest {
         AssertJUnit.assertTrue("should trade some of the time at 3 poison, traded " + n + "/30", n >= 5);
     }
 
+    /** a bigger blocker still trades with a toxic attacker: its power is not what the poison costs */
+    @Test
+    public void biggerBlockerTradesWithToxic() {
+        int n = trades("Blightbelly Rat", "Woe Strider", 4, 30);
+        AssertJUnit.assertTrue("Woe Strider should trade with Blightbelly Rat at 4 poison, traded " + n + "/30", n >= 5);
+    }
+
+    @Test
+    public void biggerBlockerIgnoresVanilla() {
+        int n = trades("Grizzly Bears", "Woe Strider", 4, 30);
+        AssertJUnit.assertEquals("a 2/2 that hits for life is still no reason to trade a 3/2 at 40 life", 0, n);
+    }
+
     @Test
     public void stillIgnoresVanillaOfTheSameSize() {
         int n = trades("Savannah Lions", "Merfolk Looter", 3, 30);
