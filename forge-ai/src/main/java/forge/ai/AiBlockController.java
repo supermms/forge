@@ -1427,7 +1427,9 @@ public class AiBlockController {
             evalBlk = ComputerUtilCard.evaluateCreature(blocker, true, false);
         }
         int chanceToSavePW = chanceToTradeDownToSaveWalker > 0 && evalAtk + 1 < evalBlk ? chanceToTradeDownToSaveWalker : chanceToTradeToSaveWalker;
-        boolean powerParityOrHigher = blocker.getNetCombatDamage() <= attacker.getNetCombatDamage();
+        // against poison the attacker's power is not what it costs the AI (a 2/2 toxic attacker is worth a 3/2 blocker):
+        // the evaluation above already weighs the poison
+        boolean powerParityOrHigher = poisonHit > 0 || blocker.getNetCombatDamage() <= attacker.getNetCombatDamage();
         // a go-wide poison deck always has more creatures: waiting for parity means never trading with it
         boolean creatureParityOrAllowedDiff = poisonHit > 0 || aiCreatureCount
                 + (randomTradeIfBehindOnBoard ? maxCreatDiff : 0) >= oppCreatureCount;
