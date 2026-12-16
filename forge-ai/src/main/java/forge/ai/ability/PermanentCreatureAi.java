@@ -198,6 +198,9 @@ public class PermanentCreatureAi extends PermanentAi {
         }
 
         final Card card = sa.getHostCard();
+        if (!forge.ai.KeepOneOfEachAi.worthCasting(ai, card)) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi); // Cataclysmic Gearhulk would cost us more
+        }
 
         /*
          * Checks if the creature will have non-positive toughness after

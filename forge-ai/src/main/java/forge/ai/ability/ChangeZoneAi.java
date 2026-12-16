@@ -149,6 +149,9 @@ public class ChangeZoneAi extends SpellAbilityAi {
     @Override
     protected AiAbilityDecision checkApiLogic(Player aiPlayer, SpellAbility sa) {
         AiCardMemory.clearMemorySet(aiPlayer, AiCardMemory.MemorySet.PLANNED_FETCHES);
+        if (forge.ai.BounceTwoAi.isBounceTwo(sa)) {
+            return forge.ai.BounceTwoAi.consider(aiPlayer, sa); // Run Away Together
+        }
         String aiLogic = sa.getParam("AILogic");
         if (aiLogic != null) {
             if (aiLogic.equals("Always")) {
