@@ -11,6 +11,7 @@ JAR="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 ROTULO="$2"; DECK="$3"; ADVS="$4"; S0="$5"; S1="$6"; PAR="${7:-6}"; QUIET="${8:-}"
 OUT="$RAIZ/lab/resultados/$ROTULO"
 mkdir -p "$OUT"
+echo $(( $(echo $ADVS | wc -w) * (S1 - S0 + 1) )) > "$OUT/total"
 DECKS="$(cygpath -m "$RAIZ/lab/decks" 2>/dev/null || echo "$RAIZ/lab/decks")"
 
 jogo() {
