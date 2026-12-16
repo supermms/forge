@@ -766,6 +766,10 @@ public class ComputerUtilCombat {
      */
     public static boolean attackerWouldBeDestroyed(Player ai, final Card attacker, Combat combat) {
         final List<Card> blockers = combat.getBlockers(attacker);
+        if (AttackTriggerKeywords.gains(attacker, "Indestructible", combat)
+                && blockers.stream().noneMatch(Card::isWitherDamage)) {
+            return false; // it makes itself indestructible when it attacks (Agent of the Shadow Thieves)
+        }
         int firstStrikeBlockerDmg = 0;
 
         for (final Card defender : blockers) {
@@ -1779,7 +1783,8 @@ public class ComputerUtilCombat {
             }
         } // flanking
 
-        if (((attacker.hasKeyword(Keyword.INDESTRUCTIBLE) || (!withoutAbilities && ComputerUtil.canRegenerate(ai, attacker)))
+        if (((attacker.hasKeyword(Keyword.INDESTRUCTIBLE) || (!withoutAbilities && ComputerUtil.canRegenerate(ai, attacker))
+                || AttackTriggerKeywords.gains(attacker, "Indestructible", combat))
                 && !(blocker.isWitherDamage()))
                 || (attacker.hasKeyword(Keyword.PERSIST) && !attacker.canReceiveCounters(CounterEnumType.M1M1) && (attacker
                         .getCounters(CounterEnumType.M1M1) == 0))
@@ -2375,6 +2380,9 @@ public class ComputerUtilCombat {
     public final static boolean hasKeyword(final Card combatant, final String keyword, final boolean withoutAbilities, final Combat combat) {
         if (combatant.hasKeyword(keyword)) {
             return true;
+        }
+        if (AttackTriggerKeywords.gains(combatant, keyword, combat)) {
+            return true; // its own attack trigger gives it (Agent of the Shadow Thieves)
         }
         if (!withoutAbilities) {
             return canGainKeyword(combatant, Lists.newArrayList(keyword), combat);
