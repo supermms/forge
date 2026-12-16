@@ -1212,7 +1212,9 @@ public class AiController {
             Sentry.setExtra("SA", sa.toString());
 
             final AiAbilityDecision apiDecision = SpellApiToAi.Converter.get(sa).canPlayWithSubs(player, sa);
-            boolean canPlay = apiDecision.willingToPlay();
+            boolean canPlay = apiDecision.willingToPlay()
+                    // a cheap spell that draws a card is cast for the prowess and spell-cast triggers it feeds
+                    || (apiDecision.decision() != AiPlayDecision.WouldBeRecast && SpellslingerAi.castForPayoff(player, sa));
 
             // remove added extra
             Sentry.removeExtra("Card");
