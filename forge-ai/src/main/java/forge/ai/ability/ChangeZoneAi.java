@@ -1512,13 +1512,12 @@ public class ChangeZoneAi extends SpellAbilityAi {
                     choice = origin.contains(ZoneType.Battlefield)
                             ? ComputerUtilCard.getBestRemovalTargetAI(ai, list)
                             : ComputerUtilCard.getMostExpensivePermanentAI(list);
-                    if (choice.isCreature() && origin.contains(ZoneType.Graveyard)) {
-                        // Karmic Guide can chain another creature
-                        for (Card c : list) {
-                            if ("Karmic Guide".equals(c.getName())) {
-                                choice = c;
-                                break;
-                            }
+                    if (choice.isCreature() && origin.contains(ZoneType.Graveyard)
+                            && destination.equals(ZoneType.Battlefield)) {
+                        // the best creature, counting its enter trigger and what a reanimating one (Karmic Guide) brings along
+                        final Card best = ReanimationTarget.choose(ai, sa, list);
+                        if (best != null) {
+                            choice = best;
                         }
                     }
 
@@ -1674,7 +1673,7 @@ public class ChangeZoneAi extends SpellAbilityAi {
     }
 
     /** The card has enter triggers, and every one of the enabled ones only gives its controller something ({@link #isSafeBeneficialEffect}). */
-    private static boolean hasBeneficialEtb(final Player ai, final Card card) {
+    static boolean hasBeneficialEtb(final Player ai, final Card card) {
         final List<Trigger> triggers = enabledEtbTriggers(ai, card);
         if (triggers.isEmpty()) {
             return false;
@@ -1687,7 +1686,7 @@ public class ChangeZoneAi extends SpellAbilityAi {
         return true;
     }
 
-    private static boolean hasHarmfulEtb(final Player ai, final Card card) {
+    static boolean hasHarmfulEtb(final Player ai, final Card card) {
         for (final Trigger t : enabledEtbTriggers(ai, card)) {
             if (isHarmfulToController(t.ensureAbility())) {
                 return true;
@@ -1991,6 +1990,12 @@ public class ChangeZoneAi extends SpellAbilityAi {
                     if (choice.isCreature()) {
                         // if a creature is most expensive take the best
                         choice = ComputerUtilCard.getBestCreatureAI(list);
+                        if (tgt.getZone().contains(ZoneType.Graveyard)) {
+                            final Card best = ReanimationTarget.choose(ai, sa, list);
+                            if (best != null) {
+                                choice = best;
+                            }
+                        }
                     }
                 } else if (destination.equals(ZoneType.Hand) || destination.equals(ZoneType.Library)) {
                     List<Card> nonLands = CardLists.getNotType(list, "Land");
