@@ -198,6 +198,9 @@ public class PermanentCreatureAi extends PermanentAi {
         }
 
         final Card card = sa.getHostCard();
+        if (!forge.ai.KeepOneOfEachAi.worthCasting(ai, card)) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi); // Cataclysmic Gearhulk would cost us more
+        }
 
         // Don't tap out for a creature whose removal on entering would be countered by its target's ward
         if (WardAi.etbRemovalWouldBeWarded(ai, sa) && !ComputerUtil.aiLifeInDanger(ai, false, 0)) {

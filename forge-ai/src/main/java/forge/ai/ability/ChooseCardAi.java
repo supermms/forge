@@ -174,7 +174,9 @@ public class ChooseCardAi extends SpellAbilityAi {
             logic = logic.replace("NotSelf", "");
         }
         Card choice = null;
-        if (logic.isEmpty()) {
+        if (logic.isEmpty() && forge.ai.KeepOneOfEachAi.isKeepChoice(sa)) {
+            choice = forge.ai.KeepOneOfEachAi.chooseKeep(ai, sa, options);
+        } else if (logic.isEmpty()) {
             // Base Logic is choose "best"
             choice = ComputerUtilCard.getBestAI(options);
         } else if ("WorstCard".equals(logic)) {
