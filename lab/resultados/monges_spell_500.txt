@@ -1,0 +1,9 @@
+adversário                      original         corrigida   pares discordantes (só A / só B)   p
+Cloud_Juyce             31/100 31.0% [23-41]  30/100 30.0% [22-40]      4 / 3                    1.000
+Lurrus_Infect_C100      33/100 33.0% [25-43]  37/100 37.0% [28-47]      3 / 7                    0.344
+Sefris_Final_2026       95/200 47.5% [41-54] 110/200 55.0% [48-62]      6 / 21                   0.006
+Wilson_1                14/100 14.0% [ 9-22]  18/100 18.0% [12-27]      0 / 4                    0.125
+TOTAL                  173/500 34.6% [31-39] 195/500 39.0% [35-43]     13 / 35                   0.002
+
+Empates (timeout): original 0, corrigida 0
+
