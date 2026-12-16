@@ -1,0 +1,5 @@
+adversário                      original         corrigida   pares discordantes (só A / só B)   p
+Lurrus_Infect_C100      86/200 43.0% [36-50]  88/200 44.0% [37-51]      4 / 6                    0.754
+TOTAL                   86/200 43.0% [36-50]  88/200 44.0% [37-51]      4 / 6                    0.754
+
+Empates (timeout): original 0, corrigida 0
