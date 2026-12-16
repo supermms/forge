@@ -16,7 +16,8 @@ DECKS="$(cygpath -m "$RAIZ/lab/decks" 2>/dev/null || echo "$RAIZ/lab/decks")"
 jogo() {
   adv="$1"; s="$2"
   log="$OUT/${adv}_s${s}.log"
-  (cd "$RAIZ/forge-gui" && java -Xmx2g -jar "$JAR" sim -d "$DECK.dck" "$adv.dck" -D "$DECKS" \
+  # retomada: partida já terminada não roda de novo
+  grep -q "^Game Result" "$log" 2>/dev/null || (cd "$RAIZ/forge-gui" && java -Xmx2g -jar "$JAR" sim -d "$DECK.dck" "$adv.dck" -D "$DECKS" \
       -n 1 -f Commander -c 600 -s "$s" $QUIET > "$log" 2>&1)
   res=$(grep -m1 "^Game Result" "$log")
   if echo "$res" | grep -q "Draw"; then w=empate
