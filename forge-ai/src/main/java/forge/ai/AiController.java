@@ -1402,6 +1402,12 @@ public class AiController {
     }
 
     public CardCollection getCardsToDiscard(final int min, final int max, final CardCollection validCards, final SpellAbility sa) {
+        final CardCollection chosen = getCardsToDiscardPlain(min, max, validCards, sa);
+        // Sefris and the like: while their once-per-turn trigger is unused, one of the cards is a creature card
+        return min > 0 ? forge.ai.ability.GraveyardFeed.withCreature(player, chosen, validCards) : chosen;
+    }
+
+    private CardCollection getCardsToDiscardPlain(final int min, final int max, final CardCollection validCards, final SpellAbility sa) {
         if (min == 1 && GraveSwapAi.isGraveSwap(sa)) { // Tortured Existence: the same card the decision counted on
             final Card discard = GraveSwapAi.chooseDiscard(player, validCards);
             if (discard != null) {
