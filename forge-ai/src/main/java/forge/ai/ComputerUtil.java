@@ -411,6 +411,11 @@ public class ComputerUtil {
                     return sacMeList.getFirst();
                 }
             }
+            // while Sefris and the like have not triggered this turn, a creature card of little value goes first
+            final Card feed = forge.ai.ability.GraveyardFeed.fodder(ai, activate, typeList);
+            if (feed != null) {
+                return feed;
+            }
 
             if (AiProfileUtil.getBoolProperty(ai, AiProps.SACRIFICE_DEFAULT_PREF_ENABLE)) {
                 // TODO combine these into a Valid check
@@ -1667,6 +1672,9 @@ public class ComputerUtil {
             if (part instanceof CostSacrifice sac) {
                 final List<Card> typeList = sac.payCostFromSource() ? List.of(source) :
                         CardLists.getValidCards(ai.getCardsIn(ZoneType.Battlefield), sac.getType(), source.getController(), source, sa);
+                if (!sac.payCostFromSource() && forge.ai.ability.GraveyardFeed.wantsSacrifice(ai, source, new CardCollection(typeList))) {
+                    return true; // a creature card of little value feeds Sefris and the like at the end of a turn
+                }
                 for (Card c : typeList) {
                     if (c.getSVar("SacMe").equals("6")) {
                         return true;

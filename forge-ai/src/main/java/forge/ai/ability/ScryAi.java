@@ -75,6 +75,9 @@ public class ScryAi extends SpellAbilityAi {
     @Override
     protected boolean checkPhaseRestrictions(final Player ai, final SpellAbility sa, final PhaseHandler ph) {
         String logic = sa.getParamOrDefault("AILogic", "");
+        if (ComputerUtil.activateForCost(sa, ai)) {
+            return true; // the sacrifice is the point (Viscera Seer feeding Sefris)
+        }
 
         // For Brain in a Jar, avoid competing against the other ability in the opponent's EOT.
         if ("BrainJar".equals(logic)) {
@@ -146,6 +149,9 @@ public class ScryAi extends SpellAbilityAi {
         // does Scry make sense with no Library cards?
         if (ai.getCardsIn(ZoneType.Library).isEmpty()) {
             return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+        if (!sa.usesTargeting() && ComputerUtil.activateForCost(sa, ai)) {
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
         }
 
         double chance = .4; // 40 percent chance of milling with instant speed stuff

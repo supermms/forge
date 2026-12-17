@@ -234,6 +234,11 @@ public class DrawAi extends SpellAbilityAi {
         if (drawsThroughDoomsdayPile(ai, sa)) {
             return true; // the pile is drawn through in the main phase it was made in, with the cards in hand
         }
+        // a looter feeding Sefris and the like waits for the end of a turn in which their trigger is unused
+        final Boolean feedTiming = GraveyardFeed.lootTiming(ai, sa);
+        if (feedTiming != null) {
+            return feedTiming;
+        }
         // Sacrificing a creature in response to something dangerous is generally good in any phase
         boolean isSacCost = false;
         if (sa.getPayCosts() != null && sa.getPayCosts().hasSpecificCostType(CostSacrifice.class)) {
